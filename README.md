@@ -2,8 +2,32 @@
 
 | Assignment | Topic | Files |
 |---|---|---|
-| 1 | SHAP for a stroke prediction model | `01_`–`03_` notebooks, `ppt/Task5_SHAP_Explanation.pptx` |
-| 2 | LRP and Grad-CAM for brain tumour MRI | `04_`–`05_` notebooks, `ppt/Task4_MRI_XAI_Explanation.pptx` |
+| 1 | SHAP for a stroke prediction model | `01_`–`03_` notebooks, `docs/assignment1/Task5_SHAP_Explanation.pptx` |
+| 2 | LRP and Grad-CAM for brain tumour MRI | `04_`–`05_` notebooks, `docs/assignment2/WQF7009 XAI Assignment 2 Slides - Gan Yee Jing 25102061.pptx` |
+| 3 | Pneumonia chest X-ray: 3 models + 2 XAI methods | `06_`–`08_` notebooks |
+
+# Assignment 3
+XAI on chest X-ray data: pneumonia classification
+
+| File | Content |
+|---|---|
+| `06_xray_eda.ipynb` | Task 1: loading, input/target, EDA (class balance, size, intensity, patients, duplicates), patient-grouped train/val split, preprocessing |
+| `07_xray_models.ipynb` | Task 2: M1 logistic regression (pixels), M2 SVM (HOG features), M3 VGG16 (pretrained, block 5 fine-tuned); F1 comparison on the test set |
+| `08_xray_xai.ipynb` | Tasks 3–6: Grad-CAM and LIME on M3 for the same five test cases, region checks, deletion test, LIME stability, method comparison |
+| `data/xray_split.csv` | Split used by all models (path, split, label, patient) |
+
+Run the notebooks in order (06 → 07 → 08) from the repo root. On CPU, `07_` takes about 2 hours the first time (VGG16), then loads saved models from `models/`; `08_` takes about 50 minutes (LIME).
+
+Download the [Kaggle dataset](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia) and unzip it so `data/chest_xray/{train,val,test}/{NORMAL,PNEUMONIA}` exists (gitignored).
+
+## Folder layout
+
+| Folder | Content |
+|---|---|
+| root | Notebooks (`01_`–`08_`), `requirements.txt` |
+| `docs/assignmentN/` | Brief, rubric, report template, report and slides for each assignment (gitignored) |
+| `figures/`, `models/`, `data/` | Notebook outputs and inputs |
+| `shared/` | Course code (gitignored) |
 
 # Assignment 2
 XAI on MRI Data: explaining a brain tumour classifier with LRP and Grad-CAM
@@ -14,7 +38,7 @@ XAI on MRI Data: explaining a brain tumour classifier with LRP and Grad-CAM
 |---|---|
 | `04_mri_eda.ipynb` | Tasks 1–2: downloads the dataset to `data/brain_mri`; EDA (class balance, image size, intensity, CT-like images, duplicates and train/test leakage) |
 | `05_mri_lrp_gradcam.ipynb` | Task 3: VGG16 from `05_lrp.py` fine-tuned on the MRI data, test evaluation (new vs seen scans), LRP, Grad-CAM, case figures, explanation metrics, discussion |
-| `ppt/Task4_MRI_XAI_Explanation.pptx` | Task 4: data scientist → doctor and doctor → patient slides |
+| `docs/assignment2/WQF7009 XAI Assignment 2 Slides - Gan Yee Jing 25102061.pptx` | Task 4: data scientist → doctor and doctor → patient slides |
 | `figures/` | Figures saved by both notebooks |
 | `shared/` | Course code from deepfindr/xai-series, including `05_lrp.py` (gitignored) |
 

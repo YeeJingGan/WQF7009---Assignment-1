@@ -222,15 +222,9 @@ __marimo__/
 # Course code from deepfindr/xai-series
 shared/
 
-# Reports and course material (kept local)
+# Reports, slides and course material (kept local)
+docs/
 Stroke_SHAP_Report_Template.docx
-WQF7009 XAI Assignment 1 - Gan Yee Jing 25102061.docx
-WQF7009 XAI Assignment 1 - Gan Yee Jing 25102061.pdf
-WQF7009 XAI Assignment 2*.docx
-WQF7009 XAI Assignment 2*.pdf
-Assignment 2.pdf
-Rubric Assignment 2.pdf
-Explainable_AI_Assignment_2_Report_Template.docx
 
 # Office lock files
 ~$*
@@ -238,9 +232,15 @@ Explainable_AI_Assignment_2_Report_Template.docx
 # Assignment 2: MRI dataset (~97 MB of images; 04_mri_eda.ipynb downloads it)
 data/brain_mri/
 
+# Assignment 3: chest X-ray dataset (~2 GB, downloaded manually from Kaggle)
+data/chest_xray/
+
 # Assignment 2: trained model weights (~513 MB); keep the small training history
 models/*
 !models/history.csv
+!models/xray_*_history.csv
+!models/xray_metrics.csv
+!models/xray_test_predictions.csv
 
 # Report screenshots (kept local)
 screenshots/
